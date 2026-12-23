@@ -1,108 +1,159 @@
-// 1
-const listaNamirnica = ["hljeb", "mlijeko", "jaja", "jabuke"];
-document.querySelector("#lista-dugme").addEventListener("click", function () {
-  const prviElement = listaNamirnica[0];
-  const zadnjiElement = listaNamirnica[listaNamirnica.length - 1];
+// 1. Lista za pijacu
+var namirnice = ["hljeb", "mlijeko", "jaja", "jabuke"];
+var listaDugme = document.getElementById("lista-dugme");
+var listaRezultat = document.getElementById("lista-rezultat");
 
-  listaNamirnica.push("sir");
-  const izbaceniElement = listaNamirnica.shift();
+listaDugme.onclick = function () {
+  var prvi = namirnice[0];
+  var zadnji = namirnice[namirnice.length - 1];
 
-  document.querySelector("#lista-rezultat").textContent =
-    `Prvi: ${prviElement} · Zadnji: ${zadnjiElement} · Izbačeno: ${izbaceniElement} · Sada: ${listaNamirnica.join(", ")}`;
-});
+  namirnice.push("sir");
+  var izbacena = namirnice.shift();
 
-// 2
-const odgovori = ["Da", "Ne", "Možda", "Pitaj ponovo", "Vjerovatno"];
-document.querySelector("#odgovor-dugme").addEventListener("click", function () {
-  const slucajanIndeks = Math.floor(Math.random() * odgovori.length);
-  document.querySelector("#odgovor-rezultat").textContent = odgovori[slucajanIndeks];
-});
+  listaRezultat.innerHTML = "Prvi: " + prvi + "<br>";
+  listaRezultat.innerHTML += "Zadnji: " + zadnji + "<br>";
+  listaRezultat.innerHTML += "Izbačeno: " + izbacena + "<br>";
+  listaRezultat.innerHTML += "Sada: ";
 
-// 3
-function izracunaj(operacija) {
-  const prviBroj = parseInt(document.querySelector("#broj-prvi").value, 10);
-  const drugiBroj = parseInt(document.querySelector("#broj-drugi").value, 10);
-  const rezultat = document.querySelector("#kalkulator-rezultat");
-
-  if (Number.isNaN(prviBroj) || Number.isNaN(drugiBroj)) {
-    rezultat.textContent = "Unesi oba broja.";
-    return;
+  for (var i = 0; i < namirnice.length; i++) {
+    listaRezultat.innerHTML += namirnice[i] + " ";
   }
+};
 
-  rezultat.textContent = operacija === "saberi"
-    ? `${prviBroj} + ${drugiBroj} = ${prviBroj + drugiBroj}`
-    : `${prviBroj} - ${drugiBroj} = ${prviBroj - drugiBroj}`;
-}
+// 2. Nasumičan odgovor
+var odgovori = ["Da", "Ne", "Možda", "Pitaj ponovo", "Vjerovatno"];
+var odgovorDugme = document.getElementById("odgovor-dugme");
+var odgovorRezultat = document.getElementById("odgovor-rezultat");
 
-document.querySelector("#saberi-dugme").addEventListener("click", function () {
-  izracunaj("saberi");
-});
-document.querySelector("#oduzmi-dugme").addEventListener("click", function () {
-  izracunaj("oduzmi");
-});
+odgovorDugme.onclick = function () {
+  var indeks = Math.floor(Math.random() * odgovori.length);
+  odgovorRezultat.innerHTML = odgovori[indeks];
+};
 
-// 4
-const zamisljeniBroj = Math.floor(Math.random() * 10) + 1;
-document.querySelector("#pogodi-dugme").addEventListener("click", function () {
-  const pokusaj = parseInt(document.querySelector("#pogadjanje").value, 10);
-  const poruka = document.querySelector("#pogodi-rezultat");
+// 3. Kalkulator
+var prviUnos = document.getElementById("broj-prvi");
+var drugiUnos = document.getElementById("broj-drugi");
+var kalkulatorRezultat = document.getElementById("kalkulator-rezultat");
 
-  if (Number.isNaN(pokusaj) || pokusaj < 1 || pokusaj > 10) {
-    poruka.textContent = "Unesi cijeli broj od 1 do 10.";
-  } else if (pokusaj < zamisljeniBroj) {
-    poruka.textContent = "Veći je! Pokušaj ponovo.";
+document.getElementById("saberi-dugme").onclick = function () {
+  var prviBroj = parseInt(prviUnos.value);
+  var drugiBroj = parseInt(drugiUnos.value);
+
+  kalkulatorRezultat.innerHTML = prviBroj + drugiBroj;
+};
+
+document.getElementById("oduzmi-dugme").onclick = function () {
+  var prviBroj = parseInt(prviUnos.value);
+  var drugiBroj = parseInt(drugiUnos.value);
+
+  kalkulatorRezultat.innerHTML = prviBroj - drugiBroj;
+};
+
+// 4. Pogodi broj
+var zamisljeniBroj = Math.floor(Math.random() * 10) + 1;
+var pogodiDugme = document.getElementById("pogodi-dugme");
+var pogodiRezultat = document.getElementById("pogodi-rezultat");
+
+pogodiDugme.onclick = function () {
+  var pokusaj = parseInt(document.getElementById("pogadjanje").value);
+
+  if (pokusaj < zamisljeniBroj) {
+    pogodiRezultat.innerHTML = "Veći je! Pokušaj ponovo.";
   } else if (pokusaj > zamisljeniBroj) {
-    poruka.textContent = "Manji je! Pokušaj ponovo.";
+    pogodiRezultat.innerHTML = "Manji je! Pokušaj ponovo.";
   } else {
-    poruka.textContent = "Pogodio/la si!";
+    pogodiRezultat.innerHTML = "Pogodio/la si!";
   }
-});
+};
 
-// 5
-document.querySelector("#pozdrav-dugme").addEventListener("click", function () {
-  const sat = new Date().getHours();
-  let pozdrav;
+// 5. Pozdrav prema dobu dana
+document.getElementById("pozdrav-dugme").onclick = function () {
+  var sat = new Date().getHours();
 
   if (sat < 12) {
-    pozdrav = "Dobro jutro!";
+    document.getElementById("pozdrav-rezultat").innerHTML = "Dobro jutro!";
   } else if (sat < 18) {
-    pozdrav = "Dobar dan!";
+    document.getElementById("pozdrav-rezultat").innerHTML = "Dobar dan!";
   } else {
-    pozdrav = "Dobro veče!";
+    document.getElementById("pozdrav-rezultat").innerHTML = "Dobro veče!";
+  }
+};
+
+// 6. Sudar vremena
+var vrijemePrvo = document.getElementById("vrijeme-prvo");
+var vrijemeDrugo = document.getElementById("vrijeme-drugo");
+var vrijemeTrece = document.getElementById("vrijeme-trece");
+var vremena = ["08:00", "09:00", "10:00", "11:00", "12:00"];
+var zadnjePrvo = "08:00";
+var zadnjeDrugo = "09:00";
+var zadnjeTrece = "10:00";
+
+for (var i = 0; i < vremena.length; i++) {
+  vrijemePrvo.innerHTML += "<option>" + vremena[i] + "</option>";
+  vrijemeDrugo.innerHTML += "<option>" + vremena[i] + "</option>";
+  vrijemeTrece.innerHTML += "<option>" + vremena[i] + "</option>";
+}
+
+vrijemePrvo.value = zadnjePrvo;
+vrijemeDrugo.value = zadnjeDrugo;
+vrijemeTrece.value = zadnjeTrece;
+
+vrijemePrvo.onchange = function () {
+  if (vrijemePrvo.value == vrijemeDrugo.value || vrijemePrvo.value == vrijemeTrece.value) {
+    alert("To vrijeme je već zauzeto!");
+    vrijemePrvo.value = zadnjePrvo;
+  } else {
+    zadnjePrvo = vrijemePrvo.value;
+  }
+};
+
+vrijemeDrugo.onchange = function () {
+  if (vrijemeDrugo.value == vrijemePrvo.value || vrijemeDrugo.value == vrijemeTrece.value) {
+    alert("To vrijeme je već zauzeto!");
+    vrijemeDrugo.value = zadnjeDrugo;
+  } else {
+    zadnjeDrugo = vrijemeDrugo.value;
+  }
+};
+
+vrijemeTrece.onchange = function () {
+  if (vrijemeTrece.value == vrijemePrvo.value || vrijemeTrece.value == vrijemeDrugo.value) {
+    alert("To vrijeme je već zauzeto!");
+    vrijemeTrece.value = zadnjeTrece;
+  } else {
+    zadnjeTrece = vrijemeTrece.value;
+  }
+};
+
+// Najveći broj
+var brojevi = [4, 17, 9, 23, 8, 15];
+var najveciDugme = document.getElementById("najveci-dugme");
+var najveciRezultat = document.getElementById("najveci-rezultat");
+
+najveciDugme.onclick = function () {
+  var najveciBroj = brojevi[0];
+
+  for (var i = 1; i < brojevi.length; i++) {
+    if (brojevi[i] > najveciBroj) {
+      najveciBroj = brojevi[i];
+    }
   }
 
-  document.querySelector("#pozdrav-rezultat").textContent = `${pozdrav} (sada je ${sat}:00 ili kasnije).`;
-});
+  najveciRezultat.innerHTML = "Najveći broj je " + najveciBroj;
+};
 
-// 6
-const listeVremena = [
-  document.querySelector("#vrijeme-prvo"),
-  document.querySelector("#vrijeme-drugo"),
-  document.querySelector("#vrijeme-trece")
-];
-const posljednjiIzbor = ["08:00", "09:00", "10:00"];
-const ponudjenaVremena = ["08:00", "09:00", "10:00", "11:00", "12:00"];
+// Odbrojavanje
+var kreniDugme = document.getElementById("kreni-dugme");
+var odbrojavanjeRezultat = document.getElementById("odbrojavanje-rezultat");
 
-listeVremena.forEach(function (lista, indeks) {
-  ponudjenaVremena.forEach(function (vrijeme) {
-    const opcija = document.createElement("option");
-    opcija.value = vrijeme;
-    opcija.textContent = vrijeme;
-    lista.appendChild(opcija);
-  });
+kreniDugme.onclick = function () {
+  var broj = 10;
+  var tekst = "";
 
-  lista.value = posljednjiIzbor[indeks];
-  lista.addEventListener("change", function () {
-    const izabranoVrijeme = lista.value;
-    const sudar = listeVremena.some(function (drugaLista, drugiIndeks) {
-      return drugiIndeks !== indeks && drugaLista.value === izabranoVrijeme;
-    });
+  while (broj > 0) {
+    tekst += broj + " ";
+    broj--;
+  }
 
-    if (sudar) {
-      alert(`Vrijeme ${izabranoVrijeme} je već zauzeto. Izaberi drugi termin.`);
-      lista.value = posljednjiIzbor[indeks];
-    } else {
-      posljednjiIzbor[indeks] = izabranoVrijeme;
-    }
-  });
-});
+  odbrojavanjeRezultat.innerHTML = tekst;
+};
